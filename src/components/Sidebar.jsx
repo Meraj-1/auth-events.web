@@ -1,0 +1,34 @@
+// src/components/Sidebar.jsx
+import React from "react";
+
+const sections = [
+  { title: "Home", path: "/" },
+  { title: "Installation", path: "/installation" },
+  { title: "Authentication", path: "/authentication" },
+  { title: "Use Cases", path: "/usecases" },
+  { title: "API Reference", path: "/api" },
+  { title: "FAQ", path: "/faq" },
+];
+
+export default function Sidebar({ currentSection, onSelect }) {
+  return (
+    <div className="w-64 h-screen border-r border-gray-200 bg-white fixed">
+      <div className="p-6 text-xl font-semibold border-b border-gray-200">
+        Auth-Events Docs
+      </div>
+      <nav className="mt-6">
+        {sections.map((section) => (
+          <button
+            key={section.title}
+            onClick={() => onSelect(section.path)}
+            className={`w-full text-left px-4 py-2 hover:bg-gray-50 focus:outline-none ${
+              currentSection === section.path ? "bg-gray-100 font-medium" : ""
+            }`}
+          >
+            {section.title}
+          </button>
+        ))}
+      </nav>
+    </div>
+  );
+}
