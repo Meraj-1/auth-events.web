@@ -6,7 +6,7 @@ import Home from "./pages/Home";
 import Authentication from "./pages/Authentication";
 import UseCases from "./pages/UseCases";
 import APIReference from "./pages/ApiReference";
-import FAQ from "./pages/FAQ";
+import FAQ from "./pages/Faq";
 
 export default function App() {
   const [currentSection, setCurrentSection] = useState("/");
@@ -24,7 +24,7 @@ export default function App() {
   };
 
   return (
-<div className="flex min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-purple-50">
+<div className="flex min-h-screen ">
       {/* Sidebar with enhanced styling */}
       <div className="relative">
         <div className="fixed h-screen">
