@@ -1,5 +1,5 @@
 // src/App.jsx
-import React, { useState, useCallback } from "react";
+import { useState, useCallback, useMemo } from "react";
 import Sidebar from "./components/Sidebar";
 
 // Pages
@@ -10,20 +10,34 @@ import UseCases from "./pages/UseCases";
 import APIReference from "./pages/ApiReference";
 import FAQ from "./pages/Faq";
 
-// Centralized route config
-const ROUTES = {
-  "/": Home,
-  "/installation": Installation,
-  "/authentication": Authentication,
-  "/usecases": UseCases,
-  "/api": APIReference,
-  "/faq": FAQ
-};
+/* ---------------------------------- */
+/* Central Route Configuration        */
+/* ---------------------------------- */
+/*
+  Single source of truth:
+  - Sidebar uses this
+  - Page rendering uses this
+  - Adding a new page = add one entry here
+*/
+const ROUTES = [
+  { path: "/", label: "Home", component: Home },
+  { path: "/installation", label: "Installation", component: Installation },
+  { path: "/authentication", label: "Authentication", component: Authentication },
+  { path: "/usecases", label: "Use Cases", component: UseCases },
+  { path: "/api", label: "API Reference", component: APIReference },
+  { path: "/faq", label: "FAQ", component: FAQ },
+];
 
 export default function App() {
   const [currentSection, setCurrentSection] = useState("/");
 
-  const CurrentPage = ROUTES[currentSection] || Home;
+  /* Resolve current page component safely */
+  const CurrentPage = useMemo(() => {
+    const activeRoute = ROUTES.find(
+      (route) => route.path === currentSection
+    );
+    return activeRoute ? activeRoute.component : Home;
+  }, [currentSection]);
 
   const scrollToTop = useCallback(() => {
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -35,6 +49,7 @@ export default function App() {
       {/* Sidebar */}
       <aside className="fixed inset-y-0 left-0 w-64 z-30">
         <Sidebar
+          routes={ROUTES}
           currentSection={currentSection}
           onSelect={setCurrentSection}
         />
@@ -42,16 +57,12 @@ export default function App() {
 
       {/* Main Content */}
       <main className="flex-1 ml-64 relative">
-        
-        {/* Background effects */}
         <BackgroundDecor />
 
-        {/* Page Container */}
-        <div className="relative z-10 min-h-screen p-8 md:p-12 lg:p-16 transition-all duration-300">
+        <div className="relative z-10 min-h-screen p-8 md:p-12 lg:p-16">
           <CurrentPage />
         </div>
 
-        {/* Scroll To Top */}
         <ScrollToTopButton onClick={scrollToTop} />
       </main>
     </div>
@@ -59,14 +70,14 @@ export default function App() {
 }
 
 /* ---------------------------------- */
-/* Reusable UI components below       */
+/* UI Helpers (Internal Components)   */
 /* ---------------------------------- */
 
 function BackgroundDecor() {
   return (
     <>
-      <div className="absolute top-0 right-0 w-96 h-96 bg-blue-300 rounded-full mix-blend-multiply blur-3xl opacity-20 animate-pulse" />
-      <div className="absolute bottom-0 left-0 w-96 h-96 bg-purple-300 rounded-full mix-blend-multiply blur-3xl opacity-20 animate-pulse delay-1000" />
+      <div className="absolute top-0 right-0 w-96 h-96 bg-blue-300 rounded-full blur-3xl opacity-20 animate-pulse" />
+      <div className="absolute bottom-0 left-0 w-96 h-96 bg-purple-300 rounded-full blur-3xl opacity-20 animate-pulse delay-1000" />
     </>
   );
 }
@@ -76,7 +87,7 @@ function ScrollToTopButton({ onClick }) {
     <button
       onClick={onClick}
       aria-label="Scroll to top"
-      className="fixed bottom-8 right-8 z-40 bg-blue-600 text-white p-4 rounded-full shadow-lg 
+      className="fixed bottom-8 right-8 z-40 bg-blue-600 text-white p-4 rounded-full shadow-lg
                  hover:bg-blue-700 hover:scale-110 transition-all duration-300"
     >
       <svg
