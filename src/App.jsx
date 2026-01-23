@@ -1,6 +1,6 @@
-// src/App.jsx
 import { useState, useCallback, useMemo } from "react";
 import Sidebar from "./components/Sidebar";
+import Header from "./components/Header";
 
 // Pages
 import Home from "./pages/Home";
@@ -10,17 +10,11 @@ import UseCases from "./pages/UseCases";
 import APIReference from "./pages/ApiReference";
 import FAQ from "./pages/Faq";
 import GettingStarted from "./pages/GettingStarted";
-import Header from "./components/Header";
+import NotificationBar from "./components/NotificationBar";
 
 /* ---------------------------------- */
 /* Central Route Configuration        */
 /* ---------------------------------- */
-/*
-  Single source of truth:
-  - Sidebar uses this
-  - Page rendering uses this
-  - Adding a new page = add one entry here
-*/
 const ROUTES = [
   { path: "/", label: "Home", component: Home },
   { path: "/getting-started", label: "Getting Started", component: GettingStarted },
@@ -29,67 +23,78 @@ const ROUTES = [
   { path: "/usecases", label: "Use Cases", component: UseCases },
   { path: "/api", label: "API Reference", component: APIReference },
   { path: "/faq", label: "FAQ", component: FAQ },
-
 ];
-
 
 export default function App() {
   const [currentSection, setCurrentSection] = useState("/");
+  const [rightPanelOpen, setRightPanelOpen] = useState(false);
 
-  /* Resolve current page component safely */
+  /* Resolve current page component */
   const CurrentPage = useMemo(() => {
-    const activeRoute = ROUTES.find(
-      (route) => route.path === currentSection
-    );
+    const activeRoute = ROUTES.find(route => route.path === currentSection);
     return activeRoute ? activeRoute.component : Home;
   }, [currentSection]);
 
+  /* Scroll to top helper */
   const scrollToTop = useCallback(() => {
     window.scrollTo({ top: 0, behavior: "smooth" });
   }, []);
 
   return (
-    <>
-    <Header/>
-    <div className="flex min-h-screen bg-white overflow-hidden">
-   
-      {/* Sidebar */}
-      <aside className="fixed  left-0 w-64 z-30">
-        <Sidebar
-          routes={ROUTES}
-          currentSection={currentSection}
-          onSelect={setCurrentSection}
-        />
-      </aside>
+    <div className="flex flex-col min-h-screen bg-gray-50">
+      <NotificationBar/>
+      {/* Header */}
+      <Header />
 
-      {/* Main Content */}
-      <main className="flex-1 ml-64 relative">
-        {/* <BackgroundDecor /> */}
+      <div className="flex flex-1">
+        {/* Sidebar */}
+        <aside className="fixed left-0 w-64 h-full z-20 bg-white shadow-md">
+          <Sidebar
+            routes={ROUTES}
+            currentSection={currentSection}
+            onSelect={(path) => {
+              setCurrentSection(path);
+              setRightPanelOpen(true); // Open right panel on section select
+            }}
+          />
+        </aside>
 
-        <div className="relative z-10 min-h-screen p-8 md:p-12 lg:p-16">
-          <CurrentPage />
-        </div>
+        {/* Main Content */}
+        <main className="flex-1 ml-64 relative">
+          <div className="min-h-screen p-8 md:p-12 lg:p-16">
+            <CurrentPage />
+          </div>
 
-        <ScrollToTopButton onClick={scrollToTop} />
-      </main>
+          {/* Scroll To Top Button */}
+          <ScrollToTopButton onClick={scrollToTop} />
+        </main>
+
+        {/* Right Slide Panel */}
+        <aside
+          className={`fixed top-0 right-0 h-full w-96 bg-white shadow-lg z-30 transform transition-transform duration-300
+                      ${rightPanelOpen ? "translate-x-0" : "translate-x-full"}`}
+        >
+          <div className="p-6">
+            <h2 className="text-xl font-bold mb-4">Section Info</h2>
+            <p>
+              Detailed info about <span className="font-semibold">{currentSection}</span> will appear here.
+            </p>
+            <button
+              onClick={() => setRightPanelOpen(false)}
+              className="mt-4 bg-gray-200 hover:bg-gray-300 px-3 py-1 rounded-md text-sm"
+            >
+              Close
+            </button>
+          </div>
+        </aside>
+      </div>
     </div>
-    </>
   );
 }
 
 /* ---------------------------------- */
-/* UI Helpers (Internal Components)   */
+/* UI Helpers                         */
 /* ---------------------------------- */
-
-// function BackgroundDecor() {
-//   return (
-//     <>
-//       <div className="absolute top-0 right-0 w-96 h-96 bg-blue-300 rounded-full blur-3xl opacity-20 animate-pulse" />
-//       <div className="absolute bottom-0 left-0 w-96 h-96 bg-purple-300 rounded-full blur-3xl opacity-20 animate-pulse delay-1000" />
-//     </>
-//   );
-// }
-
 function ScrollToTopButton({ onClick }) {
   return (
     <button
