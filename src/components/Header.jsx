@@ -1,9 +1,12 @@
-import React from "react";
+import React, { useState } from "react";
 
 export default function Header() {
-  const copyCommand = () => {
-    navigator.clipboard.writeText("npm install auth-events");
-    alert("Command copied to clipboard!");
+  const [copied, setCopied] = useState(false);
+
+  const copyCommand = async () => {
+    await navigator.clipboard.writeText("npm install auth-events");
+    setCopied(true);
+    setTimeout(() => setCopied(false), 1500);
   };
 
   const navLinks = [
@@ -17,31 +20,63 @@ export default function Header() {
   ];
 
   return (
-    <header className="bg-black text-white sticky top-0 z-50 shadow-md">
-      <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between px-6 py-4 md:py-3">
-        {/* Logo */}
-        <div className="text-2xl font-bold">Auth-Events</div>
+    <header className="sticky top-0 z-40 bg-[#0B0F14]/95 backdrop-blur border-b border-gray-800">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6">
+        <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 py-3">
+          
+          {/* Logo */}
+          <span className="text-lg sm:text-xl font-semibold text-gray-100">
+            Auth-Events
+          </span>
 
-        {/* Navigation */}
-        <nav className="flex flex-wrap gap-3 md:gap-5 mt-3 md:mt-0">
-          {navLinks.map((link) => (
-            <a
-              key={link.title}
-              href={link.href}
-              className="text-gray-300 hover:text-green-500 transition-colors font-medium"
+          {/* Navigation */}
+          <nav className="flex flex-wrap justify-center gap-x-5 gap-y-2 text-sm">
+            {navLinks.map((link) => (
+              <a
+                key={link.title}
+                href={link.href}
+                className="text-gray-400 hover:text-white transition-colors"
+              >
+                {link.title}
+              </a>
+            ))}
+          </nav>
+
+          {/* Copy Button */}
+          <button
+            onClick={copyCommand}
+            className="relative w-[240px] h-10 overflow-hidden rounded-md
+                       border border-gray-700 bg-[#111827]
+                       font-mono text-sm
+                       cursor-pointer
+                       transition-transform active:scale-95"
+          >
+            {/* Left to right sweep */}
+            <span
+              className={`absolute inset-0 bg-green-400/90 transition-transform duration-700 ease-out
+              ${copied ? "translate-x-0" : "-translate-x-full"}`}
+            />
+
+            {/* Default text */}
+            <span
+              className={`absolute inset-0 z-10 flex items-center justify-center
+              text-green-400 transition-opacity duration-300
+              ${copied ? "opacity-0" : "opacity-100"}`}
             >
-              {link.title}
-            </a>
-          ))}
-        </nav>
+              npm install auth-events
+            </span>
 
-        {/* Install Command */}
-        <button
-          onClick={copyCommand}
-          className="bg-gray-800 hover:bg-gray-700 px-4 py-2 rounded-md text-green-400 font-mono text-sm md:text-base mt-3 md:mt-0"
-        >
-          npm install auth-events
-        </button>
+            {/* Copied text */}
+            <span
+              className={`absolute inset-0 z-10 flex items-center justify-center gap-2
+              font-semibold text-black transition-opacity duration-300
+              ${copied ? "opacity-100" : "opacity-0"}`}
+            >
+              ✓ Copied
+            </span>
+          </button>
+
+        </div>
       </div>
     </header>
   );
