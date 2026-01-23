@@ -20,22 +20,28 @@ export default function Header() {
   ];
 
   return (
-    <header className="sticky top-0 z-40 bg-[#0B0F14]/95 backdrop-blur border-b border-gray-800">
+    <header className="sticky top-0 z-40 bg-[#ebe9e5] backdrop-blur border-b">
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
         <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 py-3">
           
           {/* Logo */}
-          <span className="text-lg sm:text-xl font-semibold text-gray-100">
+          {/* <span className="text-lg sm:text-xl font-semibold text-gray-100">
             Auth-Events
-          </span>
-
+          </span> */}
+         <div className="flex items-center">
+  <img
+    src="/Logo.png"
+    alt="Auth-Events Logo"
+    className="h-10 sm:h-12 md:h-14 w-auto object-contain"
+  />
+</div>
           {/* Navigation */}
           <nav className="flex flex-wrap justify-center gap-x-5 gap-y-2 text-sm">
             {navLinks.map((link) => (
               <a
                 key={link.title}
                 href={link.href}
-                className="text-gray-400 hover:text-white transition-colors"
+                className="text-[#235463] nav_item text-[1.2em]  hover:text-[#b83b3b] transition-colors"
               >
                 {link.title}
               </a>
@@ -45,8 +51,8 @@ export default function Header() {
           {/* Copy Button */}
           <button
             onClick={copyCommand}
-            className="relative w-[240px] h-10 overflow-hidden rounded-md
-                       border border-gray-700 bg-[#111827]
+            className="relative w-60 h-10 overflow-hidden rounded-md
+                       border border-gray-700 bg-[#000000]
                        font-mono text-sm
                        cursor-pointer
                        transition-transform active:scale-95"
