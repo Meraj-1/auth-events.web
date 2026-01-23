@@ -20,7 +20,7 @@ export default function Header() {
   ];
 
   return (
-    <header className="sticky top-0 z-40 bg-[#ebe9e5] backdrop-blur border-b">
+    <header className="sticky top-0 z-40 bg-[#2C3930] backdrop-blur border-b">
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
         <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 py-3">
           
@@ -41,7 +41,7 @@ export default function Header() {
               <a
                 key={link.title}
                 href={link.href}
-                className="text-[#235463] nav_item text-[1.2em]  hover:text-[#b83b3b] transition-colors"
+                className="text-[#DCD7C9] nav_item text-[1.2em]  hover:text-[#b83b3b] transition-colors"
               >
                 {link.title}
               </a>
