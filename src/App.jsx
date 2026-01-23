@@ -1,6 +1,7 @@
 import { useState, useCallback, useMemo } from "react";
 import Sidebar from "./components/Sidebar";
 import Header from "./components/Header";
+import NotificationBar from "./components/NotificationBar";
 
 // Pages
 import Home from "./pages/Home";
@@ -10,10 +11,9 @@ import UseCases from "./pages/UseCases";
 import APIReference from "./pages/ApiReference";
 import FAQ from "./pages/Faq";
 import GettingStarted from "./pages/GettingStarted";
-import NotificationBar from "./components/NotificationBar";
 
 /* ---------------------------------- */
-/* Central Route Configuration        */
+/* Routes                             */
 /* ---------------------------------- */
 const ROUTES = [
   { path: "/", label: "Home", component: Home },
@@ -27,61 +27,79 @@ const ROUTES = [
 
 export default function App() {
   const [currentSection, setCurrentSection] = useState("/");
+  const [sidebarOpen, setSidebarOpen] = useState(false);
   const [rightPanelOpen, setRightPanelOpen] = useState(false);
 
-  /* Resolve current page component */
   const CurrentPage = useMemo(() => {
-    const activeRoute = ROUTES.find(route => route.path === currentSection);
-    return activeRoute ? activeRoute.component : Home;
+    const active = ROUTES.find(r => r.path === currentSection);
+    return active ? active.component : Home;
   }, [currentSection]);
 
-  /* Scroll to top helper */
   const scrollToTop = useCallback(() => {
     window.scrollTo({ top: 0, behavior: "smooth" });
   }, []);
 
   return (
-    <div className="flex flex-col min-h-screen bg-gray-50">
-      <NotificationBar/>
-      {/* Header */}
-      <Header />
+    <div className="min-h-screen bg-gray-50 flex flex-col">
+      <NotificationBar />
 
-      <div className="flex flex-1">
+      {/* Header */}
+      <Header onMenuClick={() => setSidebarOpen(true)} />
+
+      <div className="flex flex-1 justify-center">
+        {/* Mobile Overlay */}
+        {sidebarOpen && (
+          <div
+            className="fixed inset-0 bg-black/40 z-30 lg:hidden"
+            onClick={() => setSidebarOpen(false)}
+          />
+        )}
+
         {/* Sidebar */}
-        <aside className="fixed left-0 w-64 h-full z-20 bg-white shadow-md">
+        <aside
+          className={`fixed lg:static left-0 top-0 h-full w-64 bg-white shadow-md z-40
+          transform transition-transform duration-300
+          ${sidebarOpen ? "translate-x-0" : "-translate-x-full"}
+          lg:translate-x-0`}
+        >
           <Sidebar
             routes={ROUTES}
             currentSection={currentSection}
             onSelect={(path) => {
               setCurrentSection(path);
-              setRightPanelOpen(true); // Open right panel on section select
+              setSidebarOpen(false);
+              setRightPanelOpen(true);
             }}
           />
         </aside>
 
-        {/* Main Content */}
-        <main className="flex-1 ml-64 relative">
-          <div className="min-h-screen p-8 md:p-12 lg:p-16">
-            <CurrentPage />
-          </div>
+        {/* CONTENT WRAPPER (CENTER MAGIC HERE) */}
+        <div className="flex-1 flex justify-center">
+          <main className="w-full max-w-6xl lg:ml-64 min-h-screen relative">
+            <div className="px-4 sm:px-6 md:px-10 lg:px-14 py-10">
+              <CurrentPage />
+            </div>
 
-          {/* Scroll To Top Button */}
-          <ScrollToTopButton onClick={scrollToTop} />
-        </main>
+            <ScrollToTopButton onClick={scrollToTop} />
+          </main>
+        </div>
 
-        {/* Right Slide Panel */}
+        {/* Right Panel */}
         <aside
-          className={`fixed top-0 right-0 h-full w-96 bg-white shadow-lg z-30 transform transition-transform duration-300
-                      ${rightPanelOpen ? "translate-x-0" : "translate-x-full"}`}
+          className={`fixed top-0 right-0 h-full w-full sm:w-96 bg-white shadow-lg z-40
+          transform transition-transform duration-300
+          ${rightPanelOpen ? "translate-x-0" : "translate-x-full"}`}
         >
           <div className="p-6">
             <h2 className="text-xl font-bold mb-4">Section Info</h2>
-            <p>
-              Detailed info about <span className="font-semibold">{currentSection}</span> will appear here.
+            <p className="text-gray-600">
+              Detailed info about{" "}
+              <span className="font-semibold">{currentSection}</span>
             </p>
+
             <button
               onClick={() => setRightPanelOpen(false)}
-              className="mt-4 bg-gray-200 hover:bg-gray-300 px-3 py-1 rounded-md text-sm"
+              className="mt-6 bg-gray-200 hover:bg-gray-300 px-4 py-2 rounded-md text-sm"
             >
               Close
             </button>
@@ -93,18 +111,19 @@ export default function App() {
 }
 
 /* ---------------------------------- */
-/* UI Helpers                         */
+/* Scroll Button                      */
 /* ---------------------------------- */
 function ScrollToTopButton({ onClick }) {
   return (
     <button
       onClick={onClick}
       aria-label="Scroll to top"
-      className="fixed bottom-8 right-8 z-40 bg-blue-600 text-white p-4 rounded-full shadow-lg
+      className="fixed bottom-6 right-6 z-40 bg-blue-600 text-white
+                 p-3 sm:p-4 rounded-full shadow-lg
                  hover:bg-blue-700 hover:scale-110 transition-all duration-300"
     >
       <svg
-        className="w-6 h-6"
+        className="w-5 h-5 sm:w-6 sm:h-6"
         fill="none"
         stroke="currentColor"
         viewBox="0 0 24 24"
