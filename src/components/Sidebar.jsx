@@ -12,6 +12,7 @@ const sections = [
   
 ];
 
+  
 export default function Sidebar({ currentSection, onSelect }) {
   return (
     <div className="w-64 h-screen border-r border-gray-200 bg-white fixed">
@@ -34,3 +35,30 @@ export default function Sidebar({ currentSection, onSelect }) {
     </div>
   );
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// [
+//   { title: "Home", path: "/" },
+//   { title: "Getting Started", path: "/getting-started" },
+//   { title: "Installation", path: "/installation" },
+//   { title: "Core Concepts", path: "/core-concepts" },
+//   { title: "Authentication Events", path: "/authentication-events" },
+//   { title: "Workflow", path: "/workflow" },
+//   { title: "Security", path: "/security" },
+//   { title: "Examples", path: "/examples" },
+//   { title: "API Reference", path: "/api" },
+//   { title: "Use Cases", path: "/use-cases" },
+//   { title: "FAQ", path: "/faq" }
+// ]

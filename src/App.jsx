@@ -10,6 +10,7 @@ import UseCases from "./pages/UseCases";
 import APIReference from "./pages/ApiReference";
 import FAQ from "./pages/Faq";
 import GettingStarted from "./pages/GettingStarted";
+import Header from "./components/Header";
 
 /* ---------------------------------- */
 /* Central Route Configuration        */
@@ -28,6 +29,7 @@ const ROUTES = [
   { path: "/usecases", label: "Use Cases", component: UseCases },
   { path: "/api", label: "API Reference", component: APIReference },
   { path: "/faq", label: "FAQ", component: FAQ },
+
 ];
 
 
@@ -47,10 +49,12 @@ export default function App() {
   }, []);
 
   return (
+    <>
+    <Header/>
     <div className="flex min-h-screen bg-white overflow-hidden">
-      
+   
       {/* Sidebar */}
-      <aside className="fixed inset-y-0 left-0 w-64 z-30">
+      <aside className="fixed  left-0 w-64 z-30">
         <Sidebar
           routes={ROUTES}
           currentSection={currentSection}
@@ -60,7 +64,7 @@ export default function App() {
 
       {/* Main Content */}
       <main className="flex-1 ml-64 relative">
-        <BackgroundDecor />
+        {/* <BackgroundDecor /> */}
 
         <div className="relative z-10 min-h-screen p-8 md:p-12 lg:p-16">
           <CurrentPage />
@@ -69,6 +73,7 @@ export default function App() {
         <ScrollToTopButton onClick={scrollToTop} />
       </main>
     </div>
+    </>
   );
 }
 
@@ -76,14 +81,14 @@ export default function App() {
 /* UI Helpers (Internal Components)   */
 /* ---------------------------------- */
 
-function BackgroundDecor() {
-  return (
-    <>
-      <div className="absolute top-0 right-0 w-96 h-96 bg-blue-300 rounded-full blur-3xl opacity-20 animate-pulse" />
-      <div className="absolute bottom-0 left-0 w-96 h-96 bg-purple-300 rounded-full blur-3xl opacity-20 animate-pulse delay-1000" />
-    </>
-  );
-}
+// function BackgroundDecor() {
+//   return (
+//     <>
+//       <div className="absolute top-0 right-0 w-96 h-96 bg-blue-300 rounded-full blur-3xl opacity-20 animate-pulse" />
+//       <div className="absolute bottom-0 left-0 w-96 h-96 bg-purple-300 rounded-full blur-3xl opacity-20 animate-pulse delay-1000" />
+//     </>
+//   );
+// }
 
 function ScrollToTopButton({ onClick }) {
   return (
