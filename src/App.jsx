@@ -9,6 +9,7 @@ import Authentication from "./pages/Authentication";
 import UseCases from "./pages/UseCases";
 import APIReference from "./pages/ApiReference";
 import FAQ from "./pages/Faq";
+import GettingStarted from "./pages/GettingStarted";
 
 /* ---------------------------------- */
 /* Central Route Configuration        */
@@ -21,12 +22,14 @@ import FAQ from "./pages/Faq";
 */
 const ROUTES = [
   { path: "/", label: "Home", component: Home },
+  { path: "/getting-started", label: "Getting Started", component: GettingStarted },
   { path: "/installation", label: "Installation", component: Installation },
   { path: "/authentication", label: "Authentication", component: Authentication },
   { path: "/usecases", label: "Use Cases", component: UseCases },
   { path: "/api", label: "API Reference", component: APIReference },
   { path: "/faq", label: "FAQ", component: FAQ },
 ];
+
 
 export default function App() {
   const [currentSection, setCurrentSection] = useState("/");

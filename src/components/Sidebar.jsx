@@ -8,6 +8,8 @@ const sections = [
   { title: "Use Cases", path: "/usecases" },
   { title: "API Reference", path: "/api" },
   { title: "FAQ", path: "/faq" },
+  {title: "getting-started", path: "/getting-started"}
+  
 ];
 
 export default function Sidebar({ currentSection, onSelect }) {
