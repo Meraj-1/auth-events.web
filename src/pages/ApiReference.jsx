@@ -4,115 +4,138 @@ import CodeBlock from "../components/CodeBlock";
 
 export default function ApiReference() {
   return (
-    <div className="ml-64 p-10 max-w-5xl">
-      {/* Page Title */}
+    <div className=" p-10 max-w-5xl">
+      {/* Page Header */}
       <h1 className="text-3xl font-bold mb-4">API Reference</h1>
-      <p className="text-gray-600 mb-8">
-        This section documents the core API of <b>auth-events</b>.  
-        It explains how authentication events are structured, emitted, and
-        consumed in a clean, event-driven way.
+      <p className="text-gray-600 max-w-3xl mb-10">
+        This document provides a detailed reference for the <b>auth-events</b> API.
+        It explains the event model, available methods, and recommended usage
+        patterns for building scalable, event-driven authentication systems.
       </p>
 
-      {/* Event Structure */}
-      <h2 className="text-2xl font-semibold mt-10 mb-2">Event Structure</h2>
-      <p className="text-gray-600 mb-4">
-        Every authentication action (login, signup, logout, etc.) is represented
-        as an <b>event object</b>. This object carries all relevant context about
-        what happened, who triggered it, and when.
-      </p>
+      {/* Event Model */}
+      <section className="mb-12">
+        <h2 className="text-2xl font-semibold mb-3">Event Model</h2>
+        <p className="text-gray-600 mb-4">
+          Every authentication-related action is represented as a structured
+          event object. This object captures the context of the action and is
+          passed to all registered listeners.
+        </p>
 
-      <CodeBlock
-        language="javascript"
-        code={`{
-  type: "signup" | "login" | "logout",
-  userId: string,
-  sessionId?: string,
-  ip?: string,
-  userAgent?: string,
-  provider?: "google" | "firebase" | "auth0" | "custom",
-  email?: string,
-  roles?: string[],
-  status?: "success" | "failed",
-  metadata?: Record<string, any>,
-  timestamp: Date
+        <CodeBlock
+          language="ts"
+          code={`interface AuthEvent {
+  type: "signup" | "login" | "logout" | "password_change";
+  userId: string;
+  sessionId?: string;
+  ip?: string;
+  userAgent?: string;
+  provider?: "google" | "firebase" | "auth0" | "custom";
+  email?: string;
+  roles?: string[];
+  status?: "success" | "failed";
+  metadata?: Record<string, any>;
+  timestamp: Date;
 }`}
-      />
+        />
+      </section>
 
-      {/* Field Explanation */}
-      <h3 className="text-xl font-semibold mt-6 mb-2">Field Explanation</h3>
-      <ul className="list-disc ml-6 text-gray-700 space-y-2">
-        <li><b>type</b> – The authentication action that occurred.</li>
-        <li><b>userId</b> – Unique identifier of the user.</li>
-        <li><b>sessionId</b> – Session identifier (useful for logout & tracking).</li>
-        <li><b>ip</b> – IP address from where the request was made.</li>
-        <li><b>userAgent</b> – Browser or device information.</li>
-        <li><b>provider</b> – Authentication provider used.</li>
-        <li><b>status</b> – Whether the action succeeded or failed.</li>
-        <li><b>metadata</b> – Custom data for advanced use cases.</li>
-        <li><b>timestamp</b> – Exact time when the event occurred.</li>
-      </ul>
+      {/* Field Details */}
+      <section className="mb-12">
+        <h3 className="text-xl font-semibold mb-3">Field Details</h3>
+        <ul className="list-disc ml-6 text-gray-700 space-y-2">
+          <li><b>type</b> — The authentication action being performed.</li>
+          <li><b>userId</b> — Unique identifier of the authenticated user.</li>
+          <li><b>sessionId</b> — Identifies a user session for tracking or logout events.</li>
+          <li><b>ip</b> — IP address from which the request originated.</li>
+          <li><b>userAgent</b> — Client or device information.</li>
+          <li><b>provider</b> — Authentication provider used for the request.</li>
+          <li><b>status</b> — Indicates whether the action succeeded or failed.</li>
+          <li><b>metadata</b> — Custom data for application-specific use cases.</li>
+          <li><b>timestamp</b> — Time at which the event occurred.</li>
+        </ul>
+      </section>
 
-      {/* Core Methods */}
-      <h2 className="text-2xl font-semibold mt-12 mb-2">Core Methods</h2>
-      <p className="text-gray-600 mb-4">
-        <b>auth-events</b> exposes a minimal but powerful API inspired by
-        Node.js EventEmitter.
-      </p>
+      {/* Core API */}
+      <section className="mb-12">
+        <h2 className="text-2xl font-semibold mb-3">Core API</h2>
+        <p className="text-gray-600 mb-4">
+          The API follows a simple publish–subscribe pattern similar to
+          Node.js EventEmitter. This makes it predictable and easy to integrate.
+        </p>
 
-      <ul className="list-disc ml-6 mb-6 text-gray-700 space-y-2">
-        <li>
-          <b>emit(eventType, payload)</b> –  
-          Emits an authentication event with the provided payload.
-        </li>
-        <li>
-          <b>on(eventType, callback)</b> –  
-          Subscribes to an event and runs the callback when it occurs.
-        </li>
-        <li>
-          <b>off(eventType, callback)</b> –  
-          Removes an existing event listener.
-        </li>
-      </ul>
+        <ul className="list-disc ml-6 text-gray-700 space-y-3">
+          <li>
+            <b>on(eventType, handler)</b>  
+            <p className="text-gray-600">
+              Registers a listener that runs whenever the specified event is emitted.
+            </p>
+          </li>
+          <li>
+            <b>emit(eventType, payload)</b>  
+            <p className="text-gray-600">
+              Emits an authentication event with the provided payload.
+            </p>
+          </li>
+          <li>
+            <b>off(eventType, handler)</b>  
+            <p className="text-gray-600">
+              Removes a previously registered event listener.
+            </p>
+          </li>
+        </ul>
+      </section>
 
       {/* Usage Example */}
-      <h2 className="text-2xl font-semibold mt-10 mb-2">Basic Usage Example</h2>
-      <p className="text-gray-600 mb-4">
-        Below is a simple example showing how to emit and listen to a login event.
-      </p>
+      <section className="mb-12">
+        <h2 className="text-2xl font-semibold mb-3">Usage Example</h2>
+        <p className="text-gray-600 mb-4">
+          The following example demonstrates how to listen for a login event and
+          emit it from your authentication flow.
+        </p>
 
-      <CodeBlock
-        language="javascript"
-        code={`import { authEvents } from "auth-events";
+        <CodeBlock
+          language="ts"
+          code={`import { AuthEvents } from "auth-events";
 
-// Listen to login events
+const authEvents = new AuthEvents();
+
+// Subscribe to login events
 authEvents.on("login", (event) => {
   console.log("User logged in:", event.userId);
 });
 
 // Emit a login event
 authEvents.emit("login", {
-  userId: "123",
+  userId: "user_123",
   email: "user@example.com",
   ip: "192.168.1.1",
   status: "success",
   timestamp: new Date(),
 });`}
-      />
+        />
+      </section>
 
-      {/* Why This Matters */}
-      <h2 className="text-2xl font-semibold mt-12 mb-2">Why Use auth-events?</h2>
-      <ul className="list-disc ml-6 text-gray-700 space-y-2">
-        <li>Keeps authentication logic <b>decoupled</b> from business logic</li>
-        <li>Makes security monitoring and auditing easier</li>
-        <li>Scales well for analytics, alerts, and risk detection</li>
-        <li>Cleaner code compared to tightly coupled middleware logic</li>
-      </ul>
+      {/* Best Practices */}
+      <section className="mb-12">
+        <h2 className="text-2xl font-semibold mb-3">Best Practices</h2>
+        <ul className="list-disc ml-6 text-gray-700 space-y-2">
+          <li>Create a single global instance of <b>AuthEvents</b>.</li>
+          <li>Keep event listeners focused and side-effect driven.</li>
+          <li>Use metadata for application-specific extensions.</li>
+          <li>Avoid placing core business logic directly inside listeners.</li>
+        </ul>
+      </section>
 
-      {/* Final Note */}
-      <p className="text-gray-600 mt-8">
-        auth-events is designed to be lightweight, flexible, and production-ready.
-        You can start simple and extend it as your security needs grow.
-      </p>
+      {/* Why auth-events */}
+      <section className="border-t pt-8">
+        <h2 className="text-2xl font-semibold mb-3">Why auth-events?</h2>
+        <p className="text-gray-600 max-w-3xl">
+          auth-events helps decouple authentication from analytics, logging,
+          security monitoring, and notifications. This leads to cleaner code,
+          easier testing, and better long-term maintainability.
+        </p>
+      </section>
     </div>
   );
 }
