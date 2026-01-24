@@ -101,7 +101,7 @@ export default function App() {
                   <CurrentPage />
                 </div>
 
-                <ScrollToTopButton onClick={scrollToTop} />
+                {/* <ScrollToTopButton onClick={scrollToTop} /> */}
               </main>
             </div>
           </div>

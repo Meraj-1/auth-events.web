@@ -1,4 +1,7 @@
 import React, { useState } from "react";
+import { Github } from "lucide-react";
+
+
 
 export default function Header() {
   const [copied, setCopied] = useState(false);
@@ -23,18 +26,18 @@ export default function Header() {
     <header className="sticky  top-0 z-40 bg-[#1B211A] backdrop-blur border-b">
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
         <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 py-3">
-          
+
           {/* Logo */}
           {/* <span className="text-lg sm:text-xl font-semibold text-gray-100">
             Auth-Events
           </span> */}
-         <div className="flex items-center">
-  <img
-    src="/Logo.png"
-    alt="Auth-Events Logo"
-    className="h-10 sm:h-12 md:h-14 w-auto object-contain"
-  />
-</div>
+          <div className="flex items-center">
+            <img
+              src="/Logo.png"
+              alt="Auth-Events Logo"
+              className="h-10 sm:h-12 md:h-14 w-auto object-contain"
+            />
+          </div>
           {/* Navigation */}
           <nav className="flex flex-wrap justify-center gap-x-5 gap-y-2 text-sm">
             {navLinks.map((link) => (
@@ -81,8 +84,24 @@ export default function Header() {
               ✓ Copied
             </span>
           </button>
+     <a
+  href="https://github.com/your-repo/auth-events"
+  target="_blank"
+  rel="noreferrer"
+  className="relative inline-flex"
+>
+  <Github size={25} className="text-[#fdfdfdce]" />
+
+  {/* Pulse ring */}
+  <span className="absolute -top-1 -right-1 flex h-3 w-3">
+    <span className="absolute inline-flex h-full w-full rounded-full bg-red-500 opacity-75 animate-ping"></span>
+    <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-red-600"></span>
+  </span>
+</a>
+
 
         </div>
+
       </div>
     </header>
   );
