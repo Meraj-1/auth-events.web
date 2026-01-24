@@ -20,7 +20,7 @@ export default function Header() {
   ];
 
   return (
-    <header className="sticky top-0 z-40 bg-[#2C3930] backdrop-blur border-b">
+    <header className="sticky top-0 z-40 bg-[#1B211A] backdrop-blur border-b">
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
         <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 py-3">
           
