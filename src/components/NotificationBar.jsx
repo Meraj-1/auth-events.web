@@ -5,7 +5,7 @@ export default function NotificationBar() {
   const itemsCount = 20; // jitna zyada, utna smooth loop
 
   return (
-    <div className="relative bg-[#EDEDCE] border-b border-gray-300 text-[#0C2C55] overflow-hidden">
+    <div className="relative bg-[#BBE1FA] text-[#26282B] overflow-hidden">
       <div className="whitespace-nowrap">
         <div className="inline-flex items-center animate-marquee">
           {Array.from({ length: itemsCount }).map((i) => (
@@ -16,7 +16,7 @@ export default function NotificationBar() {
               <ChevronsLeftRightEllipsis
                 size={16}
                 strokeWidth={1.25}
-                className="text-[#0C2C55]"
+                className="text-[#F1FCFD]"
               />
               <span>
                 Auth-Events v1.0.0 released! Check changelog for details.

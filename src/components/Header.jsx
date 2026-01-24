@@ -41,7 +41,7 @@ export default function Header() {
               <a
                 key={link.title}
                 href={link.href}
-                className="text-[#DCD7C9] nav_item text-[1.2em]  hover:text-[#b83b3b] transition-colors"
+                className="text-[#DCD7C9] nav_item text-[1.2em]  hover:text-[#4E9F3D] transition-colors"
               >
                 {link.title}
               </a>
@@ -59,14 +59,14 @@ export default function Header() {
           >
             {/* Left to right sweep */}
             <span
-              className={`absolute inset-0 bg-[#2C3930]  transition-transform duration-700 ease-out
+              className={`absolute inset-0 bg-[#26282B]  transition-transform duration-700 ease-out
               ${copied ? "translate-x-0" : "-translate-x-full"}`}
             />
 
             {/* Default text */}
             <span
               className={`absolute inset-0 z-10 flex items-center justify-center
-              text-green-400 transition-opacity duration-300
+              text-[#4E9F3D] transition-opacity duration-300
               ${copied ? "opacity-0" : "opacity-100"}`}
             >
               npm install auth-events
