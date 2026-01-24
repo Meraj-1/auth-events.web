@@ -26,15 +26,28 @@ const ROUTES = [
 export default function App() {
   const [currentSection, setCurrentSection] = useState("/");
   const [loading, setLoading] = useState(true);
+
   const contentRef = useRef(null);
+  const headerRef = useRef(null);
+  const [topOffset, setTopOffset] = useState(0);
 
-  /* Preloader duration */
+  /* Preloader */
   useEffect(() => {
-    const timer = setTimeout(() => {
-      setLoading(false);
-    }, 100); // 3 sec = countdown sync
-
+    const timer = setTimeout(() => setLoading(false), 100);
     return () => clearTimeout(timer);
+  }, []);
+
+  /* Auto calculate Header + Notification height */
+  useEffect(() => {
+    if (!headerRef.current) return;
+
+    const updateOffset = () => {
+      setTopOffset(headerRef.current.offsetHeight);
+    };
+
+    updateOffset();
+    window.addEventListener("resize", updateOffset);
+    return () => window.removeEventListener("resize", updateOffset);
   }, []);
 
   const CurrentPage = useMemo(() => {
@@ -47,23 +60,31 @@ export default function App() {
   }, []);
 
   return (
- <>
-      {/* AUTH PRELOADER */}
+    <>
+      {/* PRELOADER */}
       {loading && <Preloader />}
 
-      {/* MAIN APP WRAPPER */}
-      <div className={`min-h-screen bg-[#222222] text-gray-200 transition-opacity duration-700 
-        ${loading ? "opacity-0" : "opacity-100"}`}>
-        
-        <NotificationBar />
-        <Header />
+      {/* APP */}
+      <div
+        className={`min-h-screen bg-[#000000] text-gray-200 transition-opacity duration-700
+        ${loading ? "opacity-0" : "opacity-100"}`}
+      >
+        {/* FIXED HEADER AREA */}
+        <div ref={headerRef} className="fixed top-0 left-0 w-full z-50">
+          <NotificationBar />
+          <Header />
+        </div>
 
-        <div className="flex justify-center px- py-">
-          <div className="w-full max-w-7xl rounded-2xl border border-[#1f2937] bg-[#121723] shadow-2xl overflow-hidden">
-            <div className="flex">
+        {/* CONTENT */}
+        <div
+          className="flex justify-center"
+          style={{ paddingTop: topOffset }}
+        >
+          <div className="w-full max-w-7xl rounded-2xl border border-[#1f2937] bg-[#000000] shadow-2xl overflow-hidden">
+            <div className="flex min-h-[calc(100vh-120px)]">
               
-              {/* SIDEBAR (No Scrollbar) */}
-              <aside className="w-64 bg-[#0b0f1a] border-r border-[#1f2937] overflow-y-auto no-scrollbar">
+              {/* SIDEBAR */}
+              <aside className="w-64 bg-[#000000] border-r border-[#1f2937] overflow-y-auto no-scrollbar">
                 <Sidebar
                   routes={ROUTES}
                   currentSection={currentSection}
@@ -71,10 +92,10 @@ export default function App() {
                 />
               </aside>
 
-              {/* MAIN CONTENT (No Scrollbar) */}
+              {/* MAIN CONTENT */}
               <main
                 ref={contentRef}
-                className="flex-1 overflow-y-auto no-scrollbar bg-[#121723] relative"
+                className="flex-1 overflow-y-auto no-scrollbar bg-[#000000] relative"
               >
                 <div className="p-8 md:p-12 max-w-4xl mx-auto">
                   <CurrentPage />
@@ -82,7 +103,6 @@ export default function App() {
 
                 <ScrollToTopButton onClick={scrollToTop} />
               </main>
-
             </div>
           </div>
         </div>
@@ -91,7 +111,7 @@ export default function App() {
   );
 }
 
-/* Scroll Button */
+/* Scroll To Top Button */
 function ScrollToTopButton({ onClick }) {
   return (
     <button

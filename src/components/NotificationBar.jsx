@@ -16,7 +16,7 @@ export default function NotificationBar() {
               <ChevronsLeftRightEllipsis
                 size={16}
                 strokeWidth={1.25}
-                className="text-[#F1FCFD]"
+                className="text-[#26282B]"
               />
               <span>
                 Auth-Events v1.0.0 released! Check changelog for details.
