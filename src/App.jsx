@@ -110,17 +110,3 @@ export default function App() {
     </>
   );
 }
-
-/* Scroll To Top Button */
-function ScrollToTopButton({ onClick }) {
-  return (
-    <button
-      onClick={onClick}
-      aria-label="Scroll to top"
-      className="fixed bottom-6 right-6 z-40 bg-indigo-600 text-white p-3 rounded-full shadow-lg
-                 hover:bg-indigo-500 hover:scale-110 transition-all"
-    >
-      ↑
-    </button>
-  );
-}

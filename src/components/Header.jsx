@@ -85,7 +85,7 @@ export default function Header() {
             </span>
           </button>
      <a
-  href="https://github.com/your-repo/auth-events"
+  href="https://github.com/Meraj-1/auth_events"
   target="_blank"
   rel="noreferrer"
   className="relative inline-flex"
