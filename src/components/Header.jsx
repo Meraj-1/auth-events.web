@@ -52,14 +52,14 @@ export default function Header() {
           <button
             onClick={copyCommand}
             className="relative w-60 h-10 overflow-hidden rounded-md
-                       border border-gray-700 bg-[#000000]
+                        border-b border-[#DCD7C9]   bg-[#000000]
                        font-mono text-sm
                        cursor-pointer
                        transition-transform active:scale-95"
           >
             {/* Left to right sweep */}
             <span
-              className={`absolute inset-0 bg-green-400/90 transition-transform duration-700 ease-out
+              className={`absolute inset-0 bg-[#2C3930]  transition-transform duration-700 ease-out
               ${copied ? "translate-x-0" : "-translate-x-full"}`}
             />
 
@@ -75,7 +75,7 @@ export default function Header() {
             {/* Copied text */}
             <span
               className={`absolute inset-0 z-10 flex items-center justify-center gap-2
-              font-semibold text-black transition-opacity duration-300
+              font-semibold text-[#DCD7C9] transition-opacity duration-300
               ${copied ? "opacity-100" : "opacity-0"}`}
             >
               ✓ Copied
