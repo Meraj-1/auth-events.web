@@ -4,79 +4,123 @@ import ToggleSection from "../components/ToggleSection";
 
 export default function FAQ() {
   return (
-    <div className="ml-64 p-10 max-w-5xl">
-      <h1 className="text-3xl font-bold mb-4">Frequently Asked Questions</h1>
-      <p className="text-gray-600 mb-10">
-        Common questions developers ask while integrating <b>auth-events</b>
-        into real-world authentication systems.
+    <div className="p-10 max-w-5xl">
+      {/* Header */}
+      <h1 className="text-3xl font-bold mb-4">FAQ</h1>
+      <p className="text-gray-600 max-w-3xl mb-12">
+        This section answers common questions developers have when adopting
+        <b> auth-events</b> in production systems.  
+        The focus is on architecture, scalability, and real-world usage.
       </p>
 
-      <ToggleSection title="What problem does auth-events solve?">
-        auth-events separates authentication logic from side effects like
-        logging, security checks, analytics, and notifications.
-        <br /><br />
-        This keeps your auth code clean, readable, and easy to scale.
+      {/* Conceptual */}
+      <ToggleSection title="What is auth-events designed for?">
+        <p className="text-gray-700 mb-3">
+          auth-events is designed to <b>decouple authentication actions</b> from
+          secondary concerns such as logging, analytics, notifications, and
+          security monitoring.
+        </p>
+        <p className="text-gray-700">
+          Instead of embedding side effects directly inside your authentication
+          logic, you emit events and handle them independently.
+        </p>
       </ToggleSection>
 
-      <ToggleSection title="Can I track failed login attempts?">
-        Yes. You can emit login events with <b>status: 'failed'</b> and attach
-        metadata such as IP address, device, or reason for failure.
-        <br /><br />
-        This is useful for brute-force detection and account protection.
+      <ToggleSection title="How is this different from middleware?">
+        <p className="text-gray-700 mb-3">
+          Middleware runs inline with request handling and often becomes tightly
+          coupled to application logic.
+        </p>
+        <p className="text-gray-700">
+          auth-events operates <b>after an authentication action has occurred</b>,
+          allowing you to react asynchronously without blocking the request flow.
+        </p>
       </ToggleSection>
 
-      <ToggleSection title="Which authentication providers are supported?">
-        auth-events is provider-agnostic. You can use it with:
-        <ul className="list-disc ml-6 mt-2 text-gray-700">
-          <li>Google OAuth</li>
-          <li>Firebase Authentication</li>
-          <li>Auth0</li>
-          <li>Custom or internal authentication systems</li>
-        </ul>
+      {/* Security */}
+      <ToggleSection title="Can I detect failed or suspicious login attempts?">
+        <p className="text-gray-700 mb-3">
+          Yes. Failed authentication attempts can be emitted with a
+          <b> status: "failed"</b> flag and enriched with contextual data.
+        </p>
+        <p className="text-gray-700">
+          This enables use cases such as rate limiting, brute-force detection,
+          alerting, and risk scoring.
+        </p>
       </ToggleSection>
 
-      <ToggleSection title="Does auth-events replace my auth system?">
-        No. auth-events does <b>not</b> handle passwords, tokens, or sessions.
-        <br /><br />
-        It only reacts to authentication actions that already happened
-        in your system.
+      <ToggleSection title="Is sensitive data safe to use with auth-events?">
+        <p className="text-gray-700 mb-3">
+          auth-events does not process credentials, tokens, or secrets.
+        </p>
+        <p className="text-gray-700">
+          You should avoid emitting sensitive data. Use event metadata only for
+          contextual or diagnostic information.
+        </p>
       </ToggleSection>
 
-      <ToggleSection title="Can I store custom metadata with events?">
-        Yes. Every event supports a <b>metadata</b> object where you can attach
-        contextual data such as device info, location, risk signals, or flags.
-        <br /><br />
-        Avoid storing sensitive data like passwords or tokens.
+      {/* Providers */}
+      <ToggleSection title="Does auth-events depend on any auth provider?">
+        <p className="text-gray-700 mb-3">
+          No. auth-events is completely provider-agnostic.
+        </p>
+        <p className="text-gray-700">
+          It works with OAuth providers, third-party services, or fully custom
+          authentication systems.
+        </p>
       </ToggleSection>
 
-      <ToggleSection title="Is auth-events suitable for large applications?">
-        Absolutely. The event-driven architecture scales well for:
-        <ul className="list-disc ml-6 mt-2 text-gray-700">
-          <li>Microservices</li>
-          <li>Audit logging</li>
-          <li>Security monitoring</li>
-          <li>Analytics pipelines</li>
-        </ul>
+      {/* Architecture */}
+      <ToggleSection title="Is this suitable for large-scale applications?">
+        <p className="text-gray-700 mb-3">
+          Yes. Event-driven architectures scale naturally as applications grow.
+        </p>
+        <p className="text-gray-700">
+          auth-events fits well in monoliths, microservices, and distributed
+          systems where auditability and observability matter.
+        </p>
       </ToggleSection>
 
-      <ToggleSection title="Does it support TypeScript?">
-        Yes. auth-events is written in TypeScript and ships with full
-        type definitions for events, payloads, and listeners.
+      <ToggleSection title="Can I define my own event types?">
+        <p className="text-gray-700 mb-3">
+          Yes. You are not limited to predefined authentication events.
+        </p>
+        <p className="text-gray-700">
+          Custom events such as password resets, role changes, or device
+          verification can be freely defined and emitted.
+        </p>
       </ToggleSection>
 
-      <ToggleSection title="Can I add my own custom events?">
-        Yes. You are free to define your own event types like
-        <b> password_reset</b>, <b>role_updated</b>, or <b>device_verified</b>.
-        <br /><br />
-        auth-events does not restrict your event model.
+      {/* TypeScript */}
+      <ToggleSection title="How strong is TypeScript support?">
+        <p className="text-gray-700 mb-3">
+          auth-events is written in TypeScript and includes full type definitions.
+        </p>
+        <p className="text-gray-700">
+          This ensures predictable event payloads, safer refactoring, and better
+          IDE support.
+        </p>
       </ToggleSection>
 
+      {/* Production */}
       <ToggleSection title="Is auth-events production-ready?">
-        auth-events is lightweight, tested, and designed for real-world usage.
-        <br /><br />
-        It is already being used for authentication auditing, monitoring,
-        and security workflows.
+        <p className="text-gray-700 mb-3">
+          Yes. auth-events is lightweight, dependency-free, and designed with
+          production constraints in mind.
+        </p>
+        <p className="text-gray-700">
+          It is suitable for audit logging, monitoring pipelines, and security
+          workflows in real-world applications.
+        </p>
       </ToggleSection>
+
+      {/* Closing */}
+      <div className="mt-12 border-t pt-6">
+        <p className="text-gray-600 max-w-3xl">
+          If your question is not covered here, refer to the API Reference or
+          inspect the source code to understand advanced usage patterns.
+        </p>
+      </div>
     </div>
   );
 }
