@@ -25,7 +25,7 @@ export default function Sidebar({ currentSection, onSelect }) {
           <button
             key={section.title}
             onClick={() => onSelect(section.path)}
-            className={`w-full text-left cursor-pointer px-4 py-2 hover:text-[#222222] hover:bg-[#FAF3E1] focus:outline-none ${
+            className={`w-full text-left cursor-pointer  px-4 py-2 hover:text-[#222222] hover:bg-[#FAF3E1] focus:outline-none ${
               currentSection === section.path ? "bg-[#FAF3E1] text-[#222222] font-medium" : ""
             }`}
           >

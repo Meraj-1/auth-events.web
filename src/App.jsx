@@ -84,7 +84,7 @@ export default function App() {
             <div className="flex min-h-[calc(100vh-120px)]">
               
               {/* SIDEBAR */}
-              <aside className="w-64 bg-[#000000] border-r border-[#1f2937] overflow-y-auto no-scrollbar">
+              <aside className="w-64  overflow-y-auto no-scrollbar">
                 <Sidebar
                   routes={ROUTES}
                   currentSection={currentSection}
@@ -95,7 +95,7 @@ export default function App() {
               {/* MAIN CONTENT */}
               <main
                 ref={contentRef}
-                className="flex-1 overflow-y-auto no-scrollbar bg-[#000000] relative"
+                className="flex-1 overflow-y-auto no-scrollbar bg-[#1B211A] relative"
               >
                 <div className="p-8 md:p-12 max-w-4xl mx-auto">
                   <CurrentPage />

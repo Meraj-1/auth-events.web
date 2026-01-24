@@ -2,10 +2,10 @@ import React from "react";
 import { ChevronsLeftRightEllipsis } from "lucide-react";
 
 export default function NotificationBar() {
-  const itemsCount = 20; // jitna zyada, utna smooth loop
+  const itemsCount = 20;
 
   return (
-    <div className=" sticky top-0  bg-[#BBE1FA] text-[#26282B] overflow-hidden">
+    <div className=" sticky top-0  bg-[#1B211A] text-[#FAF3E1] border-b  overflow-hidden">
       <div className="whitespace-nowrap">
         <div className="inline-flex items-center animate-marquee">
           {Array.from({ length: itemsCount }).map((i) => (
@@ -16,7 +16,7 @@ export default function NotificationBar() {
               <ChevronsLeftRightEllipsis
                 size={16}
                 strokeWidth={1.25}
-                className="text-[#26282B]"
+                className="text-[#FAF3E1]"
               />
               <span>
                 Auth-Events v1.0.0 released! Check changelog for details.
