@@ -32,7 +32,7 @@ export default function App() {
   useEffect(() => {
     const timer = setTimeout(() => {
       setLoading(false);
-    }, 3000); // 3 sec = countdown sync
+    }, 100); // 3 sec = countdown sync
 
     return () => clearTimeout(timer);
   }, []);
@@ -47,22 +47,23 @@ export default function App() {
   }, []);
 
   return (
-    <>
+ <>
+      {/* AUTH PRELOADER */}
       {loading && <Preloader />}
 
-      <div
-        className={`min-h-screen bg-[#222222] text-gray-200 transition-opacity duration-700 ${
-          loading ? "opacity-0" : "opacity-100"
-        }`}
-      >
+      {/* MAIN APP WRAPPER */}
+      <div className={`min-h-screen bg-[#222222] text-gray-200 transition-opacity duration-700 
+        ${loading ? "opacity-0" : "opacity-100"}`}>
+        
         <NotificationBar />
         <Header />
 
         <div className="flex justify-center px-4 py-6">
-          <div className="w-full max-w-7xl rounded-2xl border border-[#1f2937] bg-[#121723] shadow-2xl">
-            <div className="flex h-[100vh]">
-              {/* Sidebar */}
-              <aside className="w-64 bg-[#0b0f1a] border-r border-[#1f2937] rounded-l-2xl">
+          <div className="w-full max-w-7xl rounded-2xl border border-[#1f2937] bg-[#121723] shadow-2xl overflow-hidden">
+            <div className="flex h-[85vh]">
+              
+              {/* SIDEBAR (No Scrollbar) */}
+              <aside className="w-64 bg-[#0b0f1a] border-r border-[#1f2937] overflow-y-auto no-scrollbar">
                 <Sidebar
                   routes={ROUTES}
                   currentSection={currentSection}
@@ -70,10 +71,10 @@ export default function App() {
                 />
               </aside>
 
-              {/* Main Content */}
+              {/* MAIN CONTENT (No Scrollbar) */}
               <main
                 ref={contentRef}
-                className="flex-1 overflow-y-auto bg-[#121723] rounded-r-2xl relative"
+                className="flex-1 overflow-y-auto no-scrollbar bg-[#121723] relative"
               >
                 <div className="p-8 md:p-12 max-w-4xl mx-auto">
                   <CurrentPage />
@@ -81,6 +82,7 @@ export default function App() {
 
                 <ScrollToTopButton onClick={scrollToTop} />
               </main>
+
             </div>
           </div>
         </div>

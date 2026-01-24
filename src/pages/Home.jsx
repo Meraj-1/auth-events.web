@@ -3,106 +3,162 @@ import React from "react";
 
 export default function Home() {
   return (
-    <div className="ml-64 p-10 max-w-5xl">
-      {/* HERO */}
-      <h1 className="text-4xl font-bold mb-4">
-        auth-events
-      </h1>
-      <p className="text-lg text-gray-600 mb-6">
-        A lightweight, event-driven authentication layer for modern web
-        applications.
-      </p>
+    <div className="max-w-5xl space-y-12">
 
-      <p className="mb-8">
-        <b>auth-events</b> helps you track and react to authentication actions
-        like signup, login, logout, password changes, and device activity —
-        without polluting your core auth logic.
-      </p>
+      {/* HERO */}
+      <section>
+        <h1 className="text-4xl font-bold text-white mb-4">
+          auth-events
+        </h1>
+
+        <p className="text-lg text-gray-400 max-w-3xl">
+          A lightweight, event-driven authentication event layer that helps you
+          observe, track, and react to authentication activity without coupling
+          side-effects to your core auth logic.
+        </p>
+      </section>
+
+      {/* OVERVIEW */}
+      <section className="space-y-4">
+        <h2 className="text-2xl font-semibold text-white">
+          Overview
+        </h2>
+
+        <p className="text-gray-300">
+          In most applications, authentication logic slowly becomes polluted with
+          logging, analytics, alerts, and security checks.
+        </p>
+
+        <p className="text-gray-300">
+          <strong className="text-white">auth-events</strong> solves this problem
+          by acting as a dedicated authentication event bus. Your authentication
+          system emits events, and independent listeners react to them.
+        </p>
+
+        <p className="text-gray-400">
+          This keeps authentication simple, observable, and easy to extend over time.
+        </p>
+      </section>
 
       {/* MENTAL MODEL */}
-      <div className="bg-gray-50 border rounded-lg p-6 mb-10">
-        <h2 className="text-xl font-semibold mb-3">🧠 Mental Model</h2>
-        <p className="mb-2">
-          Think of authentication in two clear layers:
+      <section className="border border-[#1f2937] rounded-xl bg-[#0b0f1a] p-6">
+        <h2 className="text-xl font-semibold text-white mb-4">
+          Mental Model
+        </h2>
+
+        <p className="text-gray-300 mb-4">
+          Think about authentication as two separate responsibilities:
         </p>
-        <ul className="list-disc ml-6 text-gray-700">
-          <li><b>Auth Code</b> → What happened?</li>
-          <li><b>Auth Events</b> → What should we do about it?</li>
+
+        <ul className="list-disc ml-6 space-y-2 text-gray-300">
+          <li>
+            <strong className="text-white">Authentication Logic</strong> —
+            verifying credentials and issuing sessions or tokens.
+          </li>
+          <li>
+            <strong className="text-white">Authentication Events</strong> —
+            observing what happened and reacting to it.
+          </li>
         </ul>
-        <p className="mt-3 text-gray-600">
-          auth-events only broadcasts facts. All side-effects live elsewhere.
+
+        <p className="mt-4 text-gray-400">
+          auth-events focuses only on broadcasting facts. It does not perform
+          side-effects by itself.
         </p>
-      </div>
+      </section>
 
       {/* FEATURES */}
-      <h2 className="text-2xl font-semibold mb-3">Key Features</h2>
-      <ul className="list-disc ml-6 mb-8 text-gray-700">
-        <li>Event-driven authentication architecture</li>
-        <li>Supports Google, Firebase, Auth0, and custom providers</li>
-        <li>Captures IP, device, session, and user-agent metadata</li>
-        <li>Clean separation of auth logic and side-effects</li>
-        <li>Framework-agnostic (works with Express, Nest, Fastify, etc.)</li>
-        <li>Fully typed with TypeScript support</li>
-      </ul>
+      <section className="space-y-4">
+        <h2 className="text-2xl font-semibold text-white">
+          Key Features
+        </h2>
+
+        <ul className="list-disc ml-6 space-y-2 text-gray-300">
+          <li>Event-driven architecture for authentication flows</li>
+          <li>Clean separation between auth logic and side-effects</li>
+          <li>Captures metadata like user ID, session ID, IP, and user agent</li>
+          <li>Supports custom and third-party auth providers</li>
+          <li>Framework-agnostic and backend friendly</li>
+          <li>Fully typed with TypeScript support</li>
+        </ul>
+      </section>
 
       {/* WHY */}
-      <h2 className="text-2xl font-semibold mb-3">Why use auth-events?</h2>
-      <p className="mb-4">
-        As applications grow, authentication code slowly becomes overloaded
-        with logging, analytics, alerts, and security checks.
-      </p>
+      <section className="space-y-4">
+        <h2 className="text-2xl font-semibold text-white">
+          Why use auth-events?
+        </h2>
 
-      <p className="mb-6">
-        auth-events removes this complexity by letting your auth system
-        <b> emit events</b>, while independent listeners handle:
-      </p>
+        <p className="text-gray-300">
+          As applications scale, authentication becomes a central point for
+          security monitoring, compliance, analytics, and alerts.
+        </p>
 
-      <ul className="list-disc ml-6 mb-10 text-gray-700">
-        <li>Audit logging & compliance</li>
-        <li>Login alerts (email / WhatsApp)</li>
-        <li>Suspicious activity detection</li>
-        <li>Device trust & risk scoring</li>
-        <li>Analytics & monitoring</li>
-      </ul>
+        <p className="text-gray-300">
+          Instead of adding more logic inside your authentication code,
+          auth-events lets you emit structured events and handle concerns like:
+        </p>
+
+        <ul className="list-disc ml-6 space-y-2 text-gray-300">
+          <li>Audit logging and compliance tracking</li>
+          <li>Login alerts via email or messaging services</li>
+          <li>Suspicious or unusual authentication behavior detection</li>
+          <li>Device and session monitoring</li>
+          <li>Security analytics and reporting</li>
+        </ul>
+      </section>
 
       {/* USE CASES */}
-      <h2 className="text-2xl font-semibold mb-3">Real-world Use Cases</h2>
-      <ul className="list-disc ml-6 mb-10 text-gray-700">
-        <li>Detect brute-force or failed login attempts</li>
-        <li>Track logins across devices and locations</li>
-        <li>Send alerts on new device login</li>
-        <li>Maintain audit trails for security teams</li>
-        <li>Observe auth behavior without touching auth code again</li>
-      </ul>
+      <section className="space-y-4">
+        <h2 className="text-2xl font-semibold text-white">
+          Common Use Cases
+        </h2>
+
+        <ul className="list-disc ml-6 space-y-2 text-gray-300">
+          <li>Detect repeated failed login attempts</li>
+          <li>Track logins across devices and locations</li>
+          <li>Notify users about new device logins</li>
+          <li>Maintain authentication audit trails</li>
+          <li>Observe auth behavior without modifying auth code</li>
+        </ul>
+      </section>
 
       {/* WHAT IT IS / IS NOT */}
-      <h2 className="text-2xl font-semibold mb-3">What auth-events is (and is not)</h2>
+      <section className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div className="border border-[#1f2937] rounded-xl p-6 bg-[#0b0f1a]">
+          <h3 className="font-semibold text-white mb-3">
+            What auth-events is
+          </h3>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
-        <div className="border rounded-lg p-4">
-          <h3 className="font-semibold mb-2">✅ It is</h3>
-          <ul className="list-disc ml-6 text-gray-700">
-            <li>An auth event bus</li>
-            <li>A side-effect handler for auth flows</li>
-            <li>Lightweight and extensible</li>
+          <ul className="list-disc ml-6 space-y-2 text-gray-300">
+            <li>An authentication event dispatcher</li>
+            <li>A tool for handling auth side-effects</li>
+            <li>Lightweight, extensible, and focused</li>
           </ul>
         </div>
 
-        <div className="border rounded-lg p-4">
-          <h3 className="font-semibold mb-2">❌ It is not</h3>
-          <ul className="list-disc ml-6 text-gray-700">
+        <div className="border border-[#1f2937] rounded-xl p-6 bg-[#0b0f1a]">
+          <h3 className="font-semibold text-white mb-3">
+            What auth-events is not
+          </h3>
+
+          <ul className="list-disc ml-6 space-y-2 text-gray-300">
             <li>An authentication framework</li>
-            <li>A password or token manager</li>
-            <li>A security replacement</li>
+            <li>A session or token manager</li>
+            <li>A replacement for security best practices</li>
           </ul>
         </div>
-      </div>
+      </section>
 
-      {/* FOOTER LINE */}
-      <p className="text-gray-600">
-        auth-events is designed to grow with your application —
-        from small projects to production-scale systems.
-      </p>
+      {/* CLOSING */}
+      <section>
+        <p className="text-gray-400 max-w-3xl">
+          auth-events is designed to grow with your application, allowing you
+          to add observability and security features without increasing
+          complexity in your authentication code.
+        </p>
+      </section>
+
     </div>
   );
 }
