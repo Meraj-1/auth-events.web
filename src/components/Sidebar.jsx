@@ -4,18 +4,19 @@ import React from "react";
 const sections = [
   { title: "Home", path: "/" },
   { title: "Installation", path: "/installation" },
+    {title: "getting-started", path: "/getting-started"},
   { title: "Authentication", path: "/authentication" },
   { title: "Use Cases", path: "/usecases" },
   { title: "API Reference", path: "/api" },
   { title: "FAQ", path: "/faq" },
-  {title: "getting-started", path: "/getting-started"}
+
   
 ];
 
   
 export default function Sidebar({ currentSection, onSelect }) {
   return (
-    <div className="w-64 h-screen border-r border-gray-200 bg-[#1B211A] fixed">
+    <div className="w-64 h-full border-r border-gray-200 bg-[#1B211A] fixed">
       <div className="p-6 text-xl font-semibold border-b border-gray-200">
         Auth-Events Docs
       </div>

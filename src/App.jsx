@@ -58,9 +58,9 @@ export default function App() {
         <NotificationBar />
         <Header />
 
-        <div className="flex justify-center px-4 py-6">
+        <div className="flex justify-center px- py-">
           <div className="w-full max-w-7xl rounded-2xl border border-[#1f2937] bg-[#121723] shadow-2xl overflow-hidden">
-            <div className="flex h-[85vh]">
+            <div className="flex">
               
               {/* SIDEBAR (No Scrollbar) */}
               <aside className="w-64 bg-[#0b0f1a] border-r border-[#1f2937] overflow-y-auto no-scrollbar">

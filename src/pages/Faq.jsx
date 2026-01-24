@@ -4,7 +4,7 @@ import ToggleSection from "../components/ToggleSection";
 
 export default function FAQ() {
   return (
-    <div className="p-10 max-w-5xl">
+    <div className="p-10 content max-w-5xl">
       {/* Header */}
       <h1 className="text-3xl font-bold mb-4">FAQ</h1>
       <p className="text-gray-600 max-w-3xl mb-12">

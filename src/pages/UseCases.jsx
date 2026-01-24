@@ -5,8 +5,8 @@ import ToggleSection from "../components/ToggleSection";
 import Alert from "../components/Alert";
 
 export default function UseCases() {
-  return (
-    <div className="max-w-5xl space-y-12">
+  return ( 
+    <div className="max-w-5xl content space-y-12">
 
       {/* INTRO */}
       <section>

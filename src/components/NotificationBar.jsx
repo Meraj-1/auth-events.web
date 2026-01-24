@@ -5,7 +5,7 @@ export default function NotificationBar() {
   const itemsCount = 20; // jitna zyada, utna smooth loop
 
   return (
-    <div className="relative bg-[#BBE1FA] text-[#26282B] overflow-hidden">
+    <div className=" sticky top-0  bg-[#BBE1FA] text-[#26282B] overflow-hidden">
       <div className="whitespace-nowrap">
         <div className="inline-flex items-center animate-marquee">
           {Array.from({ length: itemsCount }).map((i) => (

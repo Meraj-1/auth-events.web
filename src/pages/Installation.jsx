@@ -9,12 +9,12 @@ export default function Installation() {
     <div className="max-w-4xl space-y-12">
 
       {/* PAGE TITLE */}
-      <section>
+      <section className="content">
         <h1 className="text-3xl font-bold text-white mb-4">
           Installation
         </h1>
 
-        <p className="text-gray-400 max-w-3xl">
+        <p className="text-gray-400 content max-w-3xl">
           auth-events is distributed as a lightweight npm package and can be
           installed in any Node.js-based backend or server environment.
         </p>
@@ -67,7 +67,7 @@ export default function Installation() {
           TypeScript Support
         </h2>
 
-        <p className="text-gray-300">
+        <p className="text-gray-300 content">
           auth-events is written in TypeScript and ships with built-in type
           definitions. No additional configuration is required.
         </p>

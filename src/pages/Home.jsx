@@ -6,12 +6,12 @@ export default function Home() {
     <div className="max-w-5xl space-y-12">
 
       {/* HERO */}
-      <section>
+      <section className="content">
         <h1 className="text-4xl font-bold text-white mb-4">
           auth-events
         </h1>
 
-        <p className="text-lg text-gray-400 max-w-3xl">
+        <p className="text-lg content  text-gray-400 max-w-3xl">
           A lightweight, event-driven authentication event layer that helps you
           observe, track, and react to authentication activity without coupling
           side-effects to your core auth logic.

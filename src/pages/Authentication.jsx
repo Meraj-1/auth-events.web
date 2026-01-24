@@ -5,7 +5,7 @@ import Alert from "../components/Alert";
 
 export default function Authentication() {
   return (
-    <div className="max-w-5xl space-y-12">
+    <div className="max-w-5xl content space-y-12">
 
       {/* PAGE INTRO */}
       <section>
