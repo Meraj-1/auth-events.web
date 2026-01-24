@@ -3,94 +3,113 @@ import CodeBlock from "../components/CodeBlock";
 import ToggleSection from "../components/ToggleSection";
 
 export default function GettingStarted() {
-    return (
-        <div className="ml-64 p-10 max-w-4xl">
-            <h1 className="text-3xl font-bold mb-4">Getting Started</h1>
+  return (
+    <div className="p-10 max-w-4xl">
+      {/* Header */}
+      <h1 className="text-3xl font-bold mb-4">Getting Started</h1>
+      <p className="text-gray-700 max-w-3xl mb-10">
+        This guide walks you through integrating <b>auth-events</b> into an
+        existing application without rewriting your authentication logic.
+        The goal is clarity, separation of concerns, and long-term maintainability.
+      </p>
 
-            <p className="text-gray-700 mb-6">
-                This guide explains how to integrate <b>auth-events</b> into an existing
-                application in a clean, scalable, and maintainable way.
-            </p>
+      {/* Core Idea */}
+      <h2 className="text-2xl font-semibold mb-2">Core Idea</h2>
+      <p className="text-gray-700 mb-4">
+        Authentication systems tend to grow complex over time. Logging,
+        notifications, analytics, and security checks slowly creep into login
+        and signup flows.
+      </p>
+      <p className="text-gray-700 mb-6">
+        auth-events introduces a simple idea: authentication should describe
+        <b> what happened</b>, not <b> what to do next</b>.
+      </p>
 
-            {/* Mental Model */}
-            <h2 className="text-2xl font-semibold mt-8 mb-2">Mental Model</h2>
-            <p className="text-gray-700 mb-4">
-                Think of auth-events as a separation layer between authentication logic
-                and side-effects.
-            </p>
+      <CodeBlock
+        language="text"
+        code={`Authentication layer:
+- Validate credentials
+- Create session or token
+- Decide success or failure
 
-            <CodeBlock
-                language="text"
-                code={`Auth logic answers: "WHAT happened?"
-Auth-events answers: "WHAT should we do about it?"
+auth-events layer:
+- Observe the outcome
+- React independently
+- Remain replaceable`}
+      />
 
-Login happened      → emit event
-Password changed    → emit event
-New device detected → emit event
+      {/* Where it fits */}
+      <h2 className="text-2xl font-semibold mt-12 mb-2">
+        Where auth-events fits in your system
+      </h2>
+      <p className="text-gray-700 mb-6">
+        auth-events runs <b>after</b> authentication decisions are made.
+        It does not block requests, handle credentials, or manage sessions.
+      </p>
 
-Listeners react independently.`}
-            />
+      <CodeBlock
+        language="text"
+        code={`Request → Auth Logic → Decision
+                     ↓
+                auth-events
+                     ↓
+     Logs | Alerts | Metrics | Audits`}
+      />
 
-            {/* Folder Structure */}
-            <h2 className="text-2xl font-semibold mt-10 mb-2">
-                Recommended Folder Structure
-            </h2>
+      {/* Project structure */}
+      <h2 className="text-2xl font-semibold mt-12 mb-2">
+        Project structure that scales
+      </h2>
+      <p className="text-gray-700 mb-4">
+        A clean separation between authentication and event reactions makes
+        large codebases easier to evolve.
+      </p>
 
-            <p className="text-gray-700 mb-4">
-                Keep auth logic and event reactions separate. This structure scales well
-                as your application grows.
-            </p>
-
-            <CodeBlock
-                language="text"
-                code={`src/
+      <CodeBlock
+        language="text"
+        code={`src/
 ├─ auth/
-│  ├─ auth.controller.ts      // login, signup, logout
-│  ├─ auth.service.ts         // password check, token issue
+│  ├─ controller.ts        // HTTP & auth flow
+│  └─ service.ts           // credentials & tokens
 │
 ├─ auth-events/
-│  ├─ index.ts                // single AuthEvents instance
-│  ├─ listeners/
-│  │  ├─ audit.listener.ts
-│  │  ├─ security.listener.ts
-│  │  ├─ analytics.listener.ts
-│  │  └─ notification.listener.ts
-│
-├─ app.ts
-└─ server.ts`}
-            />
+│  ├─ index.ts             // shared AuthEvents instance
+│  └─ listeners/
+│     ├─ audit.ts
+│     ├─ security.ts
+│     ├─ analytics.ts
+│     └─ notifications.ts`}
+      />
 
-            {/* Step 1 */}
-            <h2 className="text-2xl font-semibold mt-10 mb-2">
-                Step 1: Create a single AuthEvents instance
-            </h2>
+      {/* Step 1 */}
+      <h2 className="text-2xl font-semibold mt-12 mb-2">
+        Step 1: Initialize auth-events once
+      </h2>
+      <p className="text-gray-700 mb-4">
+        Your application should expose a single shared instance.
+        This avoids duplicated listeners and inconsistent behavior.
+      </p>
 
-            <p className="text-gray-700 mb-4">
-                Your application should have only one shared instance of AuthEvents.
-                All listeners and emitters use this instance.
-            </p>
-
-            <CodeBlock
-                language="ts"
-                code={`// src/auth-events/index.ts
+      <CodeBlock
+        language="ts"
+        code={`// src/auth-events/index.ts
 import { AuthEvents } from "auth-events";
 
 export const authEvents = new AuthEvents();`}
-            />
+      />
 
-            {/* Step 2 */}
-            <h2 className="text-2xl font-semibold mt-10 mb-2">
-                Step 2: Emit events inside existing auth code
-            </h2>
+      {/* Step 2 */}
+      <h2 className="text-2xl font-semibold mt-12 mb-2">
+        Step 2: Emit events from existing auth flows
+      </h2>
+      <p className="text-gray-700 mb-4">
+        Do not refactor your authentication logic. Simply emit events after
+        meaningful actions occur.
+      </p>
 
-            <p className="text-gray-700 mb-4">
-                Do not move business logic into auth-events. Keep authentication focused
-                only on authentication.
-            </p>
-
-            <CodeBlock
-                language="ts"
-                code={`// src/auth/auth.controller.ts
+      <CodeBlock
+        language="ts"
+        code={`// src/auth/controller.ts
 import { authEvents } from "../auth-events";
 
 export const login = async (req, res) => {
@@ -98,30 +117,29 @@ export const login = async (req, res) => {
 
   await authEvents.emit("login", {
     userId: user.id,
+    sessionId: req.sessionID,
     ip: req.ip,
     userAgent: req.headers["user-agent"],
-    sessionId: req.sessionID
+    timestamp: new Date()
   });
 
   res.json({ token: user.token });
 };`}
-            />
+      />
 
-            {/* Step 3 */}
-            <h2 className="text-2xl font-semibold mt-10 mb-2">
-                Step 3: Attach behavior using listeners
-            </h2>
+      {/* Step 3 */}
+      <h2 className="text-2xl font-semibold mt-12 mb-2">
+        Step 3: React using focused listeners
+      </h2>
+      <p className="text-gray-700 mb-6">
+        Each listener should do exactly one thing. This makes behavior
+        predictable and easy to change.
+      </p>
 
-            <p className="text-gray-700 mb-4">
-                Each listener handles one responsibility. This keeps code modular and
-                easy to reason about.
-            </p>
-
-            <ToggleSection title="Audit Logging Listener">
-                <CodeBlock
-                    language="ts"
-                    code={`// src/auth-events/listeners/audit.listener.ts
-import { authEvents } from "../index";
+      <ToggleSection title="Audit logging">
+        <CodeBlock
+          language="ts"
+          code={`import { authEvents } from "../index";
 
 authEvents.on("login", async (event) => {
   await AuditLog.create({
@@ -132,28 +150,26 @@ authEvents.on("login", async (event) => {
     timestamp: event.timestamp
   });
 });`}
-                />
-            </ToggleSection>
+        />
+      </ToggleSection>
 
-            <ToggleSection title="Security Listener">
-                <CodeBlock
-                    language="ts"
-                    code={`// src/auth-events/listeners/security.listener.ts
-import { authEvents } from "../index";
+      <ToggleSection title="Security checks">
+        <CodeBlock
+          language="ts"
+          code={`import { authEvents } from "../index";
 
 authEvents.on("login", async (event) => {
   if (isNewDevice(event)) {
     await authEvents.emit("new_device_detected", event);
   }
 });`}
-                />
-            </ToggleSection>
+        />
+      </ToggleSection>
 
-            <ToggleSection title="Notification Listener">
-                <CodeBlock
-                    language="ts"
-                    code={`// src/auth-events/listeners/notification.listener.ts
-import { authEvents } from "../index";
+      <ToggleSection title="User notifications">
+        <CodeBlock
+          language="ts"
+          code={`import { authEvents } from "../index";
 
 authEvents.on("new_device_detected", async (event) => {
   await sendEmail({
@@ -161,20 +177,28 @@ authEvents.on("new_device_detected", async (event) => {
     subject: "New device login detected"
   });
 });`}
-                />
-            </ToggleSection>
+        />
+      </ToggleSection>
 
-            {/* Why This Matters */}
-            <h2 className="text-2xl font-semibold mt-10 mb-2">
-                Why this approach works
-            </h2>
+      {/* Principles */}
+      <h2 className="text-2xl font-semibold mt-12 mb-2">
+        Design principles to follow
+      </h2>
+      <ul className="list-disc ml-6 text-gray-700 space-y-2">
+        <li>Emit events only after a clear auth outcome</li>
+        <li>Keep listeners small and single-purpose</li>
+        <li>Avoid side-effects inside auth controllers</li>
+        <li>Treat events as immutable facts</li>
+      </ul>
 
-            <ul className="list-disc ml-6 text-gray-700">
-                <li>Authentication code stays small and readable</li>
-                <li>Side-effects are isolated and testable</li>
-                <li>New behavior can be added without touching auth logic</li>
-                <li>Suitable for production and large teams</li>
-            </ul>
-        </div>
-    );
+      {/* Closing */}
+      <div className="mt-12 border-t pt-6">
+        <p className="text-gray-600 max-w-3xl">
+          Once integrated, auth-events becomes an invisible backbone for
+          observability, security, and compliance without increasing
+          authentication complexity.
+        </p>
+      </div>
+    </div>
+  );
 }
