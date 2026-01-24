@@ -25,16 +25,69 @@ export default function ApiReference() {
         <CodeBlock
           language="ts"
           code={`interface AuthEvent {
-  type: "signup" | "login" | "logout" | "password_change";
+  type: AuthEventType;
+
+  // User
   userId: string;
-  sessionId?: string;
-  ip?: string;
-  userAgent?: string;
-  provider?: "google" | "firebase" | "auth0" | "custom";
   email?: string;
   roles?: string[];
+
+  // Session & Token
+  sessionId?: string;
+  tokenId?: string;
+  tokenType?: "jwt" | "session";
+  tokenIssuedAt?: Date;
+  tokenExpiresAt?: Date;
+
+  // Network
+  ip?: string;
+  isp?: string;
+  country?: string;
+  region?: string;
+  city?: string;
+  timezone?: string;
+
+  // Device
+  deviceId?: string;
+  deviceType?: "mobile" | "desktop" | "tablet";
+  os?: string;
+  browser?: string;
+  userAgent?: string;
+
+  // Auth context
+  provider?: "google" | "firebase" | "auth0" | "custom";
+  origin?: "web" | "mobile" | "api";
+  referrer?: string;
   status?: "success" | "failed";
+  failureReason?: string;
+  attemptCount?: number;
+  authMethod?: "password" | "oauth" | "magic_link" | "otp";
+
+  // Risk signals
+  riskScore?: number;
+  deviceRiskScore?: number;
+  geoVelocityRisk?: boolean;
+  isNewDevice?: boolean;
+  isNewIP?: boolean;
+  isProxy?: boolean;
+  isTor?: boolean;
+  isBot?: boolean;
+
+  // Update / Change tracking
+  changedFields?: string[];
+  previousValues?: Record<string, any>;
+  newValues?: Record<string, any>;
+  updatedBy?: string;
+  updatedVia?: "user" | "admin" | "api" | "system";
+  changeId?: string;
+  previousVersion?: number;
+  newVersion?: number;
+
+  // Meta & audit
   metadata?: Record<string, any>;
+  requestId?: string;
+  correlationId?: string;
+
   timestamp: Date;
 }`}
         />
