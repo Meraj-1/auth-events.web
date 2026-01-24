@@ -18,7 +18,7 @@ export default function NotificationBar() {
                 strokeWidth={1.25}
                 className="text-[#FAF3E1]"
               />
-              <a href="">
+              <a href="https://www.npmjs.com/package/auth-events">
               <span>
                 Auth-Events v1.1.0 released! Check changelog for details.
               </span>

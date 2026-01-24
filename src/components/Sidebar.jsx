@@ -9,6 +9,7 @@ const sections = [
   { title: "Use Cases", path: "/usecases" },
   { title: "API Reference", path: "/api" },
   { title: "FAQ", path: "/faq" },
+  {title: "data-privacy", path: "/data-privacy"}
 
   
 ];

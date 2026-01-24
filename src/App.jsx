@@ -12,6 +12,7 @@ import UseCases from "./pages/UseCases";
 import APIReference from "./pages/ApiReference";
 import FAQ from "./pages/Faq";
 import GettingStarted from "./pages/GettingStarted";
+import DataPrivacy from "./components/DataPrivacy";
 
 const ROUTES = [
   { path: "/", label: "Home", component: Home },
@@ -21,6 +22,7 @@ const ROUTES = [
   { path: "/usecases", label: "Use Cases", component: UseCases },
   { path: "/api", label: "API Reference", component: APIReference },
   { path: "/faq", label: "FAQ", component: FAQ },
+  {path: "/data-privacy", label : "DataPrivacy", component: DataPrivacy}
 ];
 
 export default function App() {
