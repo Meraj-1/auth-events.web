@@ -18,9 +18,11 @@ export default function NotificationBar() {
                 strokeWidth={1.25}
                 className="text-[#FAF3E1]"
               />
+              <a href="">
               <span>
-                Auth-Events v1.0.0 released! Check changelog for details.
+                Auth-Events v1.1.0 released! Check changelog for details.
               </span>
+              </a>
             </div>
           ))}
         </div>
