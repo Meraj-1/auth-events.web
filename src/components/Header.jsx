@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Github } from "lucide-react";
+import { Github , Download } from "lucide-react";
 import CountUp from "./aimations/CountUp";
 
 
@@ -24,7 +24,7 @@ export default function Header() {
 
   return (
     <header className="sticky  top-0 z-40 bg-[#1B211A] backdrop-blur border-b">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6">
+      <div className="flex justify-around px-4 sm:px-6">
         <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 py-3">
 
           {/* Logo */}
@@ -94,13 +94,13 @@ export default function Header() {
 
   {/* Pulse ring */}
   <span className="absolute -top-1 -right-1 flex h-3 w-3">
-    <span className="absolute inline-flex h-full w-full rounded-full bg-red-500 opacity-75 animate-ping"></span>
-    <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-red-600"></span>
+    <span className="absolute inline-flex h-full w-full rounded-full bg-[#DCD7C9] opacity-75 animate-ping"></span>
+    <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#e6e2da]"></span>
   </span>
 </a>
  
 
-    <div className="flex items-end gap-2 text-[#DCD7C9]">
+    <div className="flex items-top  text-[#DCD7C9]">
       
       {/* Number */}
       <CountUp
@@ -113,11 +113,11 @@ export default function Header() {
       />
 
       {/* Plus */}
-      <span className="font-clock text-2xl">+</span>
+      <span className="font-clock relative text-2xl">+</span>
 
       {/* Label */}
-      <span className="text-sm font-medium tracking-wide text-gray-400">
-        dev downloads
+      <span className="text-sm font-medium tracking-wide text-[#DCD7C9]">
+        <Download size={14} />
       </span>
     </div>
 
