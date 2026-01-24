@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { Github } from "lucide-react";
-
+import CountUp from "./aimations/CountUp";
 
 
 export default function Header() {
@@ -98,7 +98,28 @@ export default function Header() {
     <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-red-600"></span>
   </span>
 </a>
+ 
 
+    <div className="flex items-end gap-2 text-[#DCD7C9]">
+      
+      {/* Number */}
+      <CountUp
+        from={0}
+        to={900}
+        duration={1}
+        start={true}
+        separator=","
+        className="font-clock text-2xl tracking-widest"
+      />
+
+      {/* Plus */}
+      <span className="font-clock text-2xl">+</span>
+
+      {/* Label */}
+      <span className="text-sm font-medium tracking-wide text-gray-400">
+        dev downloads
+      </span>
+    </div>
 
         </div>
 
