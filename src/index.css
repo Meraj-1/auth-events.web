@@ -10,3 +10,14 @@ body {
   font-weight: 200;
   font-style: normal;
 }
+
+/* Add this to your global CSS file */
+@layer utilities {
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;  /* IE and Edge */
+    scrollbar-width: none;  /* Firefox */
+  }
+}

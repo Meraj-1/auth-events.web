@@ -14,9 +14,17 @@ import GettingStarted from "./pages/GettingStarted";
 
 const ROUTES = [
   { path: "/", label: "Home", component: Home },
-  { path: "/getting-started", label: "Getting Started", component: GettingStarted },
+  {
+    path: "/getting-started",
+    label: "Getting Started",
+    component: GettingStarted,
+  },
   { path: "/installation", label: "Installation", component: Installation },
-  { path: "/authentication", label: "Authentication", component: Authentication },
+  {
+    path: "/authentication",
+    label: "Authentication",
+    component: Authentication,
+  },
   { path: "/usecases", label: "Use Cases", component: UseCases },
   { path: "/api", label: "API Reference", component: APIReference },
   { path: "/faq", label: "FAQ", component: FAQ },
@@ -27,7 +35,7 @@ export default function App() {
   const contentRef = useRef(null);
 
   const CurrentPage = useMemo(() => {
-    const active = ROUTES.find(r => r.path === currentSection);
+    const active = ROUTES.find((r) => r.path === currentSection);
     return active ? active.component : Home;
   }, [currentSection]);
 
@@ -44,11 +52,9 @@ export default function App() {
       {/* CENTERED LAYOUT */}
       <div className="flex justify-center px-4 py-6">
         <div className="w-full max-w-7xl rounded-2xl border border-[#1f2937] bg-[#121723] shadow-2xl">
-
-          <div className="flex h-[80vh]">
-
+          <div className="flex h-[100vh]">
             {/* Sidebar */}
-            <aside className="w-64 bg-[#0b0f1a] border-r border-[#1f2937] rounded-l-2xl">
+            <aside className="w-64 bg-[#0b0f1a] border-r border-[#1f2937] overflow-hidden rounded-l-2xl">
               <Sidebar
                 routes={ROUTES}
                 currentSection={currentSection}
@@ -59,7 +65,7 @@ export default function App() {
             {/* Main Content (SCROLLABLE) */}
             <main
               ref={contentRef}
-              className="flex-1 overflow-y-auto bg-[#121723] rounded-r-2xl relative"
+              className="flex-1 overflow-y-auto no-scrollbar bg-[#121723] rounded-r-2xl relative"
             >
               <div className="p-8 md:p-12 max-w-4xl mx-auto">
                 <CurrentPage />
@@ -67,7 +73,6 @@ export default function App() {
 
               <ScrollToTopButton onClick={scrollToTop} />
             </main>
-
           </div>
         </div>
       </div>
