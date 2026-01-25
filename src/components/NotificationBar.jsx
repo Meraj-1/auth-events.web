@@ -20,7 +20,7 @@ export default function NotificationBar() {
               />
               <a href="https://www.npmjs.com/package/auth-events">
               <span>
-                Auth-Events v1.1.0 released! Check changelog for details.
+                Auth-Events v1.2.0 released! Replaced unknown context in EventBus.emit with a strictly typed AuthEventContext to ensure safer handler execution and better TypeScript inference.
               </span>
               </a>
             </div>
