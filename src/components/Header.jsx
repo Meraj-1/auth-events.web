@@ -105,7 +105,7 @@ export default function Header() {
       {/* Number */}
       <CountUp
         from={0}
-        to={900}
+        to={1000}
         duration={1}
         start={true}
         separator=","
